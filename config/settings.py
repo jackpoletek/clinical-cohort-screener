@@ -26,9 +26,9 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_filters",
     "drf_spectacular",
-    "patients.apps.PatientsConfig",
-    "trials.apps.TrialsConfig",
-    "audit.apps.AuditConfig",
+    "apps.patients.apps.PatientsConfig",
+    "apps.trials.apps.TrialsConfig",
+    "apps.audit.apps.AuditConfig",
 ]
 
 MIDDLEWARE = [
