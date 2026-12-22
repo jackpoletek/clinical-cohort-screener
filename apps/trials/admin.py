@@ -1,3 +1,7 @@
 from django.contrib import admin
 
-# Register your models here.
+from apps.trials.models import ClinicalTrial, ScreeningRun, CohortMatch
+
+admin.site.register(ClinicalTrial)
+admin.site.register(ScreeningRun)
+admin.site.register(CohortMatch)

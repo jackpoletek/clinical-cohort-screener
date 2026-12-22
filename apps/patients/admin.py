@@ -1,3 +1,6 @@
 from django.contrib import admin
 
-# Register your models here.
+from apps.patients.models import Patient, ClinicalCondition
+
+admin.site.register(Patient)
+admin.site.register(ClinicalCondition)
