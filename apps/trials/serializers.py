@@ -1,6 +1,7 @@
 from rest_framework import serializers
-
 from apps.trials.models import ClinicalTrial, ScreeningRun
+from apps.patients.serializers import PatientSerializer
+from apps.trials.models import CohortMatch
 
 
 class ClinicalTrialSerializer(serializers.ModelSerializer):
@@ -62,3 +63,11 @@ class ScreeningRunSerializer(serializers.ModelSerializer):
             "completed_at",
         ]
         read_only_fields = fields
+
+
+class CohortMatchSerializer(serializers.ModelSerializer):
+    patient = PatientSerializer(read_only=True)
+
+    class Meta:
+        model = CohortMatch
+        fields = ["id", "patient", "matched_at"]

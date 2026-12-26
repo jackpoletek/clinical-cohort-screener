@@ -1,13 +1,16 @@
 import logging
 from uuid import UUID
+import uuid
 
 from celery import shared_task
 from django.db import transaction
 from django.utils import timezone
+from django.conf import settings
 
+from apps.trials.storage import upload_report
 from apps.audit.services import create_audit_log
 from apps.trials.models import CohortMatch, ScreeningRun
-from apps.trials.services import get_eligible_patients
+from apps.trials.services import get_eligible_patients, create_cohort_csv
 
 logger = logging.getLogger(__name__)
 
@@ -77,3 +80,34 @@ def screen_cohort(self, screening_run_id):
             completed_at=timezone.now(),
         )
         raise
+
+
+@shared_task(
+    autoretry_for=(Exception,),
+    retry_backoff=True,
+    max_retries=3,
+)
+def export_csv_to_s3(screening_run_id):
+    run = ScreeningRun.objects.get(pk=screening_run_id)
+
+    if run.status != "COMPLETED":
+        raise ValueError("Screening must be completed before export.")
+
+    if run.s3_export_key:
+        return run.s3_export_key
+
+    content = create_cohort_csv(run)
+    key = f"screening-reports/{run.id}/{uuid.uuid4()}.csv"
+
+    upload_report(content.encode("utf-8"), key)
+
+    run.s3_export_key = key
+    run.save(update_fields=["s3_export_key"])
+
+    create_audit_log(
+        action="CSV_EXPORTED",
+        resource_id=run.id,
+        metadata={"s3_key": key},
+    )
+
+    return key

@@ -1,3 +1,4 @@
+import sentry_sdk
 import os
 from pathlib import Path
 
@@ -137,3 +138,12 @@ LOGGING = {
         "level": "INFO",
     },
 }
+
+SENTRY_DSN = os.getenv("SENTRY_DSN", "")
+
+if SENTRY_DSN and not DEBUG:
+    sentry_sdk.init(
+        dsn=SENTRY_DSN,
+        traces_sample_rate=0.1,
+        send_default_pii=False,
+    )

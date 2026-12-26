@@ -1,8 +1,10 @@
+import csv
+import io
+
 from datetime import date
-
 from django.db.models import Exists, OuterRef
-
 from apps.patients.models import ClinicalCondition, Patient
+from apps.trials.models import CohortMatch
 
 
 def get_eligible_patients(criteria):
@@ -46,3 +48,28 @@ def get_eligible_patients(criteria):
         patients = patients.filter(~Exists(condition))
 
     return patients
+
+
+def create_cohort_csv(screening_run):
+    output = io.StringIO()
+    writer = csv.writer(output)
+
+    writer.writerow(
+        [
+            "patient_id",
+            "date_of_birth",
+            "biological_sex",
+            "gp_site_code",
+        ]
+    )
+
+    rows = CohortMatch.objects.filter(screening_run=screening_run).values_list(
+        "patient__id",
+        "patient__date_of_birth",
+        "patient__biological_sex",
+        "patient__gp_site_code",
+    )
+
+    writer.writerows(rows)
+
+    return output.getvalue()
