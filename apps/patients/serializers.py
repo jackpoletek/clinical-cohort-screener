@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from apps.patients.models import Patient, ClinicalCondition
+from apps.patients.models import ClinicalCondition, Patient
 
 
 class ClinicalConditionSerializer(serializers.ModelSerializer):

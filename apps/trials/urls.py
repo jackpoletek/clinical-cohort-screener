@@ -1,8 +1,12 @@
 from django.urls import path
 
-from apps.trials.views import ClinicalTrialListCreateView, CohortMatchListView, ExportScreeningView, ScreeningRunDetailView
-
-from apps.trials.views import StartScreeningView
+from apps.trials.views import (
+    ClinicalTrialListCreateView,
+    CohortMatchListView,
+    ExportScreeningView,
+    ScreeningRunDetailView,
+    StartScreeningView,
+)
 
 urlpatterns = [
     path("", ClinicalTrialListCreateView.as_view(), name="trial-list"),

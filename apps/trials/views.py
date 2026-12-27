@@ -5,13 +5,13 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.audit.services import create_audit_log
-from apps.trials.models import ClinicalTrial, ScreeningRun, CohortMatch
+from apps.trials.models import ClinicalTrial, CohortMatch, ScreeningRun
 from apps.trials.serializers import (
     ClinicalTrialSerializer,
-    ScreeningRunSerializer,
     CohortMatchSerializer,
+    ScreeningRunSerializer,
 )
-from apps.trials.tasks import screen_cohort, export_csv_to_s3
+from apps.trials.tasks import export_csv_to_s3, screen_cohort
 
 
 class ClinicalTrialListCreateView(generics.ListCreateAPIView):

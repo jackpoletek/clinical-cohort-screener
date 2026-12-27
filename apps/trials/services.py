@@ -1,8 +1,9 @@
 import csv
 import io
-
 from datetime import date
+
 from django.db.models import Exists, OuterRef
+
 from apps.patients.models import ClinicalCondition, Patient
 from apps.trials.models import CohortMatch
 

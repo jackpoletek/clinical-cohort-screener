@@ -1,16 +1,15 @@
 import logging
-from uuid import UUID
 import uuid
+from uuid import UUID
 
 from celery import shared_task
 from django.db import transaction
 from django.utils import timezone
-from django.conf import settings
 
-from apps.trials.storage import upload_report
 from apps.audit.services import create_audit_log
 from apps.trials.models import CohortMatch, ScreeningRun
-from apps.trials.services import get_eligible_patients, create_cohort_csv
+from apps.trials.services import create_cohort_csv, get_eligible_patients
+from apps.trials.storage import upload_report
 
 logger = logging.getLogger(__name__)
 

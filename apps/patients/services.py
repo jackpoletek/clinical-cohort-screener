@@ -1,5 +1,6 @@
 from django.db import transaction
-from apps.patients.models import Patient, ClinicalCondition
+
+from apps.patients.models import ClinicalCondition, Patient
 
 
 @transaction.atomic

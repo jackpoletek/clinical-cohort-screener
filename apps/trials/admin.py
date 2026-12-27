@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from apps.trials.models import ClinicalTrial, ScreeningRun, CohortMatch
+from apps.trials.models import ClinicalTrial, CohortMatch, ScreeningRun
 
 admin.site.register(ClinicalTrial)
 admin.site.register(ScreeningRun)

@@ -1,7 +1,7 @@
 from rest_framework import serializers
-from apps.trials.models import ClinicalTrial, ScreeningRun
+
 from apps.patients.serializers import PatientSerializer
-from apps.trials.models import CohortMatch
+from apps.trials.models import ClinicalTrial, CohortMatch, ScreeningRun
 
 
 class ClinicalTrialSerializer(serializers.ModelSerializer):

@@ -15,8 +15,8 @@ class PatientIngestionView(APIView):
         patients = ingest_patients(serializer.validated_data["patients"])
         return Response(
             {"created": len(patients)},
-            status=status.HTTP_201_CREATED
-            )
+            status=status.HTTP_201_CREATED,
+        )
 
 
 class PatientListView(APIView):
